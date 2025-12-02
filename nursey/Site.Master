@@ -1,0 +1,175 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="Site.master.cs" Inherits="nursey.SiteMaster" %>
+
+<!DOCTYPE html>
+
+<html lang="en">
+<head runat="server">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Master Page</title>
+    
+<style>
+    /* ==================================== */
+    /* 1. LAYOUT & STRUCTURE (Sticky Footer Setup) */
+    /* ==================================== */
+    html {
+        height: 100%;
+    }
+
+    body {
+        display: flex;
+        flex-direction: column;
+        min-height: 100vh;
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background-color: #f8f8f8;
+        color: #333;
+    }
+
+    .main-content-wrapper {
+        flex-grow: 1;
+        width: 90%;
+        max-width: 1200px;
+        margin: 20px auto;
+        padding: 20px;
+        background-color: #fff;
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.05);
+        border-radius: 8px;
+    }
+
+    /* ==================================== */
+    /* 2. HEADER & NAVIGATION STYLES */
+    /* ==================================== */
+    .header {
+        background-color: #4CAF50;
+        color: white;
+        padding: 15px 5%;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    }
+
+    .logo {
+        font-size: 1.8em;
+        font-weight: bold;
+        text-decoration: none;
+        color: white;
+        transition: color 0.3s;
+    }
+
+        .logo:hover {
+            color: #e0f2f1;
+        }
+
+    .nav a {
+        
+        color: white;
+        text-decoration: none;
+        margin-left: 25px;
+        font-size: 1.1em;
+        padding: 5px 0;
+        transition: color 0.3s, border-bottom 0.3s;
+        border-bottom: 2px solid transparent;
+    }
+
+        .nav a:hover {
+            color: #a5d6a7;
+            border-bottom: 2px solid #a5d6a7;
+        }
+
+        .nav a[href$="profile"],
+        .nav a[href$="addtocart"] {
+            font-size: 1.4em;
+            border-bottom: none;
+        }
+
+            .nav a[href$="profile"]:hover,
+            .nav a[href$="addtocart"]:hover {
+                color: #e0f2f1;
+            }
+
+    /* ==================================== */
+    /* 3. FOOTER STYLES */
+    /* ==================================== */
+    .footer {
+        background-color: #388E3C;
+        color: white;
+        text-align: center;
+        padding: 15px 0;
+        width: 100%;
+        margin-top: auto;
+    }
+
+        .footer p {
+            margin: 0;
+            font-size: 0.9em;
+        }
+
+    /* ==================================== */
+    /* 4. BASIC TYPOGRAPHY & RESET */
+    /* ==================================== */
+    h1, h2, h3 {
+        color: #388E3C;
+        font-weight: 600;
+        margin-top: 0;
+    }
+
+    p {
+        line-height: 1.6;
+    }
+
+    :focus {
+        outline: 2px solid #81C784;
+        outline-offset: 2px;
+    }
+</style>
+</head>
+<body>
+    <form id="form1" runat="server">
+
+        
+        <asp:ScriptManager runat="server" />
+
+        <header class="header">
+        
+            <a runat="server" href="~/" class="logo">Plant Nursery</a>
+            <nav class="nav">
+                <a runat="server" href="~/homepage">Home</a>
+                <a runat="server" href="~/categories">Plants</a>
+                <a runat="server" href="~/About">About Us</a>
+                <a runat="server" href="~/Contact">Contact</a>
+                <a runat="server" href="~/profile">👤</a>
+                <a runat="server" href="~/Cart">🛒</a>
+                <a runat="server" href="~/wishlist"></a>
+
+                <a runat="server" href="~/Login">Login</a>                
+                <a runat="server" href="~/Registraion">Registarion</a>
+
+
+
+
+
+        
+                <asp:ContentPlaceHolder ID="NavContent" runat="server"></asp:ContentPlaceHolder>
+            </nav>
+        </header>
+
+        
+        <div class="main-content-wrapper">
+            <%-- CONTENT PLACEHOLDER 2: THIS IS CRUCIAL. All unique page content will be injected here. --%>
+            <asp:ContentPlaceHolder ID="MainContent" runat="server">
+            </asp:ContentPlaceHolder>
+        </div>
+
+        
+        <footer class="footer">
+            <p>&copy; <%: DateTime.Now.Year %> Plant Nursery</p>
+        </footer>
+    </form>
+
+    <%-- Optional: Placeholder for common scripts (like jQuery or Bootstrap) at the end of the body --%>
+    <asp:ContentPlaceHolder ID="Scripts" runat="server">
+    </asp:ContentPlaceHolder>
+</body>
+</html>
